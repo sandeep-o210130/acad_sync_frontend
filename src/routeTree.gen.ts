@@ -14,6 +14,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as QuizGeneratorRouteImport } from './routes/quiz-generator'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as MeRouteImport } from './routes/me'
 import { Route as LostFoundRouteImport } from './routes/lost-found'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as GroupManagementRouteImport } from './routes/group-management'
@@ -46,6 +47,11 @@ const QuizRoute = QuizRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeRoute = MeRouteImport.update({
+  id: '/me',
+  path: '/me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LostFoundRoute = LostFoundRouteImport.update({
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/group-management': typeof GroupManagementRoute
   '/login': typeof LoginRoute
   '/lost-found': typeof LostFoundRoute
+  '/me': typeof MeRoute
   '/projects': typeof ProjectsRoute
   '/quiz': typeof QuizRoute
   '/quiz-generator': typeof QuizGeneratorRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/group-management': typeof GroupManagementRoute
   '/login': typeof LoginRoute
   '/lost-found': typeof LostFoundRoute
+  '/me': typeof MeRoute
   '/projects': typeof ProjectsRoute
   '/quiz': typeof QuizRoute
   '/quiz-generator': typeof QuizGeneratorRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/group-management': typeof GroupManagementRoute
   '/login': typeof LoginRoute
   '/lost-found': typeof LostFoundRoute
+  '/me': typeof MeRoute
   '/projects': typeof ProjectsRoute
   '/quiz': typeof QuizRoute
   '/quiz-generator': typeof QuizGeneratorRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/group-management'
     | '/login'
     | '/lost-found'
+    | '/me'
     | '/projects'
     | '/quiz'
     | '/quiz-generator'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/group-management'
     | '/login'
     | '/lost-found'
+    | '/me'
     | '/projects'
     | '/quiz'
     | '/quiz-generator'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/group-management'
     | '/login'
     | '/lost-found'
+    | '/me'
     | '/projects'
     | '/quiz'
     | '/quiz-generator'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   GroupManagementRoute: typeof GroupManagementRoute
   LoginRoute: typeof LoginRoute
   LostFoundRoute: typeof LostFoundRoute
+  MeRoute: typeof MeRoute
   ProjectsRoute: typeof ProjectsRoute
   QuizRoute: typeof QuizRoute
   QuizGeneratorRoute: typeof QuizGeneratorRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me': {
+      id: '/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof MeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lost-found': {
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   GroupManagementRoute: GroupManagementRoute,
   LoginRoute: LoginRoute,
   LostFoundRoute: LostFoundRoute,
+  MeRoute: MeRoute,
   ProjectsRoute: ProjectsRoute,
   QuizRoute: QuizRoute,
   QuizGeneratorRoute: QuizGeneratorRoute,
